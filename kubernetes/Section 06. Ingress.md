@@ -1005,7 +1005,7 @@ helm repo update
 
 ```bash
 kubectl create ns lesson-06
-helm install ingress-nginx oci://ghcr.io/nginx/charts/nginx-ingress --version 2.9.1 --namespace lesson-06
+helm install nginx-ingress oci://ghcr.io/nginx/charts/nginx-ingress --version 2.9.1 --namespace lesson-06
 ```
 
 ## 10.4. Kiểm tra Ingress NGINX Controller
