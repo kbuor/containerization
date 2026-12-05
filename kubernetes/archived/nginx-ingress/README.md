@@ -6,6 +6,10 @@ kubectl apply -f https://raw.githubusercontent.com/metallb/metallb/refs/heads/ma
 ```
 
 ```shell
+vi metallb-config.yaml
+```
+
+```shell
 apiVersion: metallb.io/v1beta1
 kind: IPAddressPool
 metadata:
