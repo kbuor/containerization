@@ -796,20 +796,46 @@ kubectl create namespace metallb-test
 Tạo Deployment:
 
 ```bash
-kubectl create deployment nginx-test \
-  --image=nginx:1.27 \
-  --replicas=2 \
-  -n metallb-test
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-test
+  namespace: metallb-test
+  labels:
+    app: nginx-test
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: nginx-test
+  template:
+    metadata:
+      labels:
+        app: nginx-test
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:1.27
 ```
 
 Expose bằng Service type `LoadBalancer`:
 
 ```bash
-kubectl expose deployment nginx-test \
-  --port=80 \
-  --target-port=80 \
-  --type=LoadBalancer \
-  -n metallb-test
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-test
+  namespace: metallb-test
+  labels:
+    app: nginx-test
+spec:
+  type: LoadBalancer
+  selector:
+    app: nginx-test
+  ports:
+  - protocol: TCP
+    port: 80
+    targetPort: 80
 ```
 
 Kiểm tra Service:
