@@ -1001,88 +1001,12 @@ helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx
 helm repo update
 ```
 
-Kiểm tra chart:
-
-```bash
-helm search repo ingress-nginx
-```
-
-## 10.2. Xem values mặc định
-
-```bash
-helm show values ingress-nginx/ingress-nginx > ingress-nginx-default-values.yaml
-```
-
-Có thể xem nhanh các giá trị liên quan đến Service:
-
-```bash
-grep -n "type:" ingress-nginx-default-values.yaml | head
-```
-
-Trong lab này, ta sẽ cài Ingress NGINX Controller với Service type `LoadBalancer` để MetalLB cấp IP.
-
 ## 10.3. Cài Ingress NGINX Controller
 
 ```bash
-helm upgrade --install ingress-nginx ingress-nginx/ingress-nginx \
-  --namespace ingress-nginx \
-  --create-namespace \
-  --set controller.service.type=LoadBalancer \
-  --set controller.ingressClassResource.name=nginx \
-  --set controller.ingressClass=nginx \
-  --set controller.ingressClassResource.default=true \
-  --wait
+kubectl create ns lesson-06
+helm install ingress-nginx oci://ghcr.io/nginx/charts/nginx-ingress --version 2.9.1 --namespace lesson-06
 ```
-
-Giải thích:
-
-```text
-helm upgrade --install ingress-nginx ingress-nginx/ingress-nginx
-```
-
-Cài hoặc nâng cấp release tên `ingress-nginx` từ chart `ingress-nginx/ingress-nginx`.
-
-```text
---namespace ingress-nginx
-```
-
-Cài vào namespace `ingress-nginx`.
-
-```text
---create-namespace
-```
-
-Tạo namespace nếu chưa tồn tại.
-
-```text
---set controller.service.type=LoadBalancer
-```
-
-Service của Ingress NGINX Controller sẽ là type `LoadBalancer`. Trên on-premise, IP sẽ do MetalLB cấp.
-
-```text
---set controller.ingressClassResource.name=nginx
-```
-
-Tạo IngressClass tên `nginx`.
-
-```text
---set controller.ingressClass=nginx
-```
-
-Controller xử lý Ingress class `nginx`.
-
-```text
---set controller.ingressClassResource.default=true
-```
-
-Đặt class `nginx` làm default IngressClass. Trong lab, điều này giúp đơn giản hóa, nhưng trong production có nhiều controller thì cần cân nhắc kỹ.
-
-```text
---wait
-```
-
-Chờ tài nguyên sẵn sàng.
 
 ## 10.4. Kiểm tra Ingress NGINX Controller
 
